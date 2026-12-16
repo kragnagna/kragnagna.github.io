@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chants & Partitions — Répertoire Liturgique & Choral</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Lora (éditorial serif) & Plus Jakarta Sans (interface claire) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        serif: ['Lora', 'Georgia', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FAF8F5',
+                            100: '#F4F0E8',
+                            200: '#E6E1D6',
+                        },
+                        ink: {
+                            900: '#1E242B',
+                            600: '#5C6570',
+                        },
+                        bordeaux: {
+                            50: '#FDF3F4',
+                            100: '#F9E1E4',
+                            200: '#F0BDC3',
+                            700: '#7A1C24',
+                            800: '#61151B',
+                            900: '#470E13',
+                        },
+                        ochre: {
+                            100: '#F7EFE0',
+                            500: '#B48A3E',
+                            600: '#96712E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-cream-50 text-ink-900 antialiased min-h-screen flex flex-col selection:bg-bordeaux-100 selection:text-bordeaux-900">
+
+    <!-- =====================================================================
+         CATALOGUE COMPLET PRÉ-REMPLI (94 ENTRÉES ISSUS DE VOTRE LISTE)
+         ===================================================================== -->
+    <script>
+        const RUBRIQUES_META = [
+            { id: "Toutes", label: "Toutes les rubriques", desc: "L'intégralité du répertoire de chants et partitions PDF classés par rubrique et ordre alphabétique." },
+            { id: "Louange", label: "Louange", desc: "Chants de louange, d'action de grâce et d'acclamation (Carnet Sitio & Pop Louange)." },
+            { id: "Esprit Saint", label: "Esprit Saint", desc: "Invocations à l'Esprit Saint, chants de Pentecôte et de prière intérieure (Carnet Sitio)." },
+            { id: "Adoration", label: "Adoration", desc: "Chants d'adoration eucharistique et de recueillement (Carnet Sitio)." },
+            { id: "Chants à Marie", label: "Chants à Marie", desc: "Hymnes et prières à la Vierge Marie (Carnet Sitio & Noël)." },
+            { id: "Méditation / Adoration", label: "Méditation / Adoration", desc: "Chants calmes de méditation, d'intériorité et d'adoration." },
+            { id: "Chants de Noël", label: "Chants de Noël", desc: "Chants de louange, chants doux et cantiques traditionnels de la Nativité." }
+        ];
+
+        const RAW_SONGS_DATA = [
+            // --- LOUANGE (CARNET SITIO) ---
+            { cote: "LOU-01", title: "À toi louange et gloire", rubrique: "Louange", sub: "Carnet Sitio", file: "a-toi-louange-et-gloire.pdf" },
+            { cote: "LOU-02", title: "À toi notre louange", rubrique: "Louange", sub: "Carnet Sitio", file: "a-toi-notre-louange.pdf" },
+            { cote: "LOU-03", title: "Bénissez Dieu", rubrique: "Louange", sub: "Carnet Sitio", file: "benissez-dieu.pdf" },
+            { cote: "LOU-04", title: "Célébrez la douceur de son nom", rubrique: "Louange", sub: "Carnet Sitio", file: "celebrez-la-douceur-de-son-nom.pdf" },
+            { cote: "LOU-05", title: "Chantez avec moi le Seigneur", rubrique: "Louange", sub: "Carnet Sitio", file: "chantez-avec-moi-le-seigneur.pdf" },
+            { cote: "LOU-06", title: "Dieu de l'Univers, Dieu Saint !", rubrique: "Louange", sub: "Carnet Sitio", file: "dieu-de-l-univers-dieu-saint.pdf" },
+            { cote: "LOU-07", title: "Élevons les mains", rubrique: "Louange", sub: "Carnet Sitio", file: "elevons-les-mains.pdf" },
+            { cote: "LOU-08", title: "Il est bon de chanter", rubrique: "Louange", sub: "Carnet Sitio", file: "il-est-bon-de-chanter.pdf" },
+            { cote: "LOU-09", title: "Jésus Christ est Seigneur, Alléluia", rubrique: "Louange", sub: "Carnet Sitio", file: "jesus-christ-est-seigneur-alleluia.pdf" },
+            { cote: "LOU-10", title: "Ô Dieu, Seigneur des puissances", rubrique: "Louange", sub: "Carnet Sitio", file: "o-dieu-seigneur-des-puissances.pdf" },
+            { cote: "LOU-11", title: "Rends-nous la joie d'être sauvés", rubrique: "Louange", sub: "Carnet Sitio", file: "rends-nous-la-joie-d-etre-sauves.pdf" },
+            { cote: "LOU-12", title: "Pour toi Seigneur", rubrique: "Louange", sub: "Carnet Sitio", file: "pour-toi-seigneur.pdf" },
+            { cote: "LOU-13", title: "Lumière dans nos vies", rubrique: "Louange", sub: "Carnet Sitio", file: "lumiere-dans-nos-vies.pdf" },
+            { cote: "LOU-14", title: "Tu seras la louange", rubrique: "Louange", sub: "Carnet Sitio", file: "tu-seras-la-louange.pdf" },
+            { cote: "LOU-15", title: "Je veux te louer mon Dieu", rubrique: "Louange", sub: "Carnet Sitio", file: "je-veux-te-louer-mon-dieu.pdf" },
+            { cote: "LOU-16", title: "Pour tes merveilles", rubrique: "Louange", sub: "Carnet Sitio", file: "pour-tes-merveilles.pdf" },
+            { cote: "LOU-17", title: "Que ma bouche chante ta louange", rubrique: "Louange", sub: "Carnet Sitio", file: "que-ma-bouche-chante-ta-louange.pdf" },
+            { cote: "LOU-18", title: "Je t'exalte, ô Roi mon Dieu", rubrique: "Louange", sub: "Carnet Sitio", file: "je-t-exalte-o-roi-mon-dieu.pdf" },
+            { cote: "LOU-19", title: "Je veux chanter mes hymnes pour mon Dieu", rubrique: "Louange", sub: "Carnet Sitio", file: "je-veux-chanter-mes-hymnes-pour-mon-dieu.pdf" },
+            { cote: "LOU-20", title: "Ton nom Emmanuel", rubrique: "Louange", sub: "Carnet Sitio", file: "ton-nom-emmanuel.pdf" },
+            { cote: "LOU-21", title: "Ô Jésus Sauveur", rubrique: "Louange", sub: "Carnet Sitio", file: "o-jesus-sauveur.pdf" },
+            { cote: "LOU-22", title: "Tu nous as sauvés, Alléluia", rubrique: "Louange", sub: "Carnet Sitio", file: "tu-nous-as-sauves-alleluia.pdf" },
+            { cote: "LOU-23", title: "Roi des rois, Seigneur des seigneurs", rubrique: "Louange", sub: "Carnet Sitio", file: "roi-des-rois-seigneur-des-seigneurs.pdf" },
+            { cote: "LOU-24", title: "Seigneur, tu es toute ma joie", rubrique: "Louange", sub: "Carnet Sitio", file: "seigneur-tu-es-toute-ma-joie.pdf" },
+            { cote: "LOU-25", title: "Criez de joie, Christ est ressuscité", rubrique: "Louange", sub: "Carnet Sitio", file: "criez-de-joie-christ-est-ressuscite.pdf" },
+            { cote: "LOU-26", title: "Acclamons le Roi du ciel", rubrique: "Louange", sub: "Carnet Sitio", file: "acclamons-le-roi-du-ciel.pdf" },
+            { cote: "LOU-27", title: "Que ta parole", rubrique: "Louange", sub: "Carnet Sitio", file: "que-ta-parole.pdf" },
+            { cote: "LOU-28", title: "Nous annonçons le Roi", rubrique: "Louange", sub: "Carnet Sitio", file: "nous-annoncons-le-roi.pdf" },
+            { cote: "LOU-29", title: "Louez exaltez le Seigneur", rubrique: "Louange", sub: "Carnet Sitio", file: "louez-exaltez-le-seigneur.pdf" },
+            { cote: "LOU-30", title: "Alleluia le Seigneur règne", rubrique: "Louange", sub: "Carnet Sitio", file: "alleluia-le-seigneur-regne.pdf" },
+            { cote: "LOU-31", title: "Gloire à toi Seigneur source de toute joie", rubrique: "Louange", sub: "Carnet Sitio", file: "gloire-a-toi-seigneur-source-de-toute-joie.pdf" },
+            { cote: "LOU-32", title: "Qu'exulte la terre", rubrique: "Louange", sub: "Carnet Sitio", file: "qu-exulte-la-terre.pdf" },
+            { cote: "LOU-33", title: "Viens, sois ma lumière", rubrique: "Louange", sub: "Carnet Sitio", file: "viens-sois-ma-lumiere.pdf" },
+            { cote: "LOU-34", title: "Que vienne ton règne (Carnet Sitio)", rubrique: "Louange", sub: "Carnet Sitio", file: "que-vienne-ton-regne.pdf" },
+            { cote: "LOU-35", title: "Louez-le", rubrique: "Louange", sub: "Carnet Sitio", file: "louez-le.pdf" },
+            { cote: "LOU-36", title: "Criez de joie, vous les pauvres de cœur", rubrique: "Louange", sub: "Carnet Sitio", file: "criez-de-joie-vous-les-pauvres-de-coeur.pdf" },
+            { cote: "LOU-37", title: "Règne à jamais", rubrique: "Louange", sub: "Carnet Sitio", file: "regne-a-jamais.pdf" },
+
+            // --- LOUANGE (SUITE / POP LOUANGE) ---
+            { cote: "LOU-38", title: "Vous recevrez une force (Glorious)", rubrique: "Louange", sub: "Pop Louange", file: "vous-recevrez-une-force.pdf" },
+            { cote: "LOU-39", title: "Souffle imprévisible", rubrique: "Louange", sub: "Pop Louange", file: "souffle-imprevisible.pdf" },
+            { cote: "LOU-40", title: "Gloire à toi, Esprit de feu", rubrique: "Louange", sub: "Pop Louange", file: "gloire-a-toi-esprit-de-feu.pdf" },
+            { cote: "LOU-41", title: "Je veux voir Dieu", rubrique: "Louange", sub: "Pop Louange", file: "je-veux-voir-dieu.pdf" },
+            { cote: "LOU-42", title: "Viens esprit très Saint", rubrique: "Louange", sub: "Pop Louange", file: "viens-esprit-tres-saint-louange.pdf" },
+            { cote: "LOU-43", title: "Que vienne ton règne", rubrique: "Louange", sub: "Pop Louange", file: "que-vienne-ton-regne-2.pdf" },
+            { cote: "LOU-44", title: "Vivre comme le Christ", rubrique: "Louange", sub: "Pop Louange", file: "vivre-comme-le-christ.pdf" },
+            { cote: "LOU-45", title: "Dans la Joie", rubrique: "Louange", sub: "Pop Louange", file: "dans-la-joie.pdf" },
+            { cote: "LOU-46", title: "Nous chantons ta gloire", rubrique: "Louange", sub: "Pop Louange", file: "nous-chantons-ta-gloire.pdf" },
+            { cote: "LOU-47", title: "Appelés enfants de Dieu", rubrique: "Louange", sub: "Pop Louange", file: "appeles-enfants-de-dieu.pdf" },
+            { cote: "LOU-48", title: "Changer le monde", rubrique: "Louange", sub: "Pop Louange", file: "changer-le-monde.pdf" },
+            { cote: "LOU-49", title: "Relever le faible", rubrique: "Louange", sub: "Pop Louange", file: "relever-le-faible.pdf" },
+            { cote: "LOU-50", title: "Reste avec nous ressuscité", rubrique: "Louange", sub: "Pop Louange", file: "reste-avec-nous-ressuscite.pdf" },
+
+            // --- ESPRIT SAINT (CARNET SITIO) ---
+            { cote: "ESP-01", title: "Viens Esprit très saint", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "viens-esprit-tres-saint.pdf" },
+            { cote: "ESP-02", title: "Gloire à toi, je veux chanter pour toi", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "gloire-a-toi-je-veux-chanter-pour-toi.pdf" },
+            { cote: "ESP-03", title: "Esprit de lumière, Esprit créateur", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "esprit-de-lumiere-esprit-createur.pdf" },
+            { cote: "ESP-04", title: "Glorificamus te", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "glorificamus-te.pdf" },
+            { cote: "ESP-05", title: "Viens, viens en nos cœurs", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "viens-viens-en-nos-coeurs.pdf" },
+            { cote: "ESP-06", title: "Viens Esprit Saint, viens embraser nos cœurs", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "viens-esprit-saint-viens-embraser-nos-coeurs.pdf" },
+            { cote: "ESP-07", title: "Esprit de Dieu, souffle de vie", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "esprit-de-dieu-souffle-de-vie.pdf" },
+            { cote: "ESP-08", title: "Esprit Saint, ô viens", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "esprit-saint-o-viens.pdf" },
+            { cote: "ESP-09", title: "Ô Esprit de feu", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "o-esprit-de-feu.pdf" },
+            { cote: "ESP-10", title: "Viens, souffle de Dieu", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "viens-souffle-de-dieu.pdf" },
+            { cote: "ESP-11", title: "Tui santis amorem", rubrique: "Esprit Saint", sub: "Carnet Sitio", file: "tui-santis-amorem.pdf" },
+
+            // --- ADORATION (CARNET SITIO) ---
+            { cote: "ADO-01", title: "Prosternez-vous devant votre Roi", rubrique: "Adoration", sub: "Carnet Sitio", file: "prosternez-vous-devant-votre-roi.pdf" },
+            { cote: "ADO-02", title: "Adorez-le, bénissez-le !", rubrique: "Adoration", sub: "Carnet Sitio", file: "adorez-le-benissez-le.pdf" },
+            { cote: "ADO-03", title: "Pange lingua", rubrique: "Adoration", sub: "Carnet Sitio", file: "pange-lingua.pdf" },
+            { cote: "ADO-04", title: "Jésus, Jésus", rubrique: "Adoration", sub: "Carnet Sitio", file: "jesus-jesus.pdf" },
+            { cote: "ADO-05", title: "Nous t'adorons, ô Père, dans ton temple", rubrique: "Adoration", sub: "Carnet Sitio", file: "nous-t-adorons-o-pere-dans-ton-temple.pdf" },
+
+            // --- CHANTS À MARIE (CARNET SITIO & NOËL) ---
+            { cote: "MAR-01", title: "Tu as porté celui qui porte tout", rubrique: "Chants à Marie", sub: "Carnet Sitio", file: "tu-as-porte-celui-qui-porte-tout.pdf" },
+            { cote: "MAR-02", title: "Vierge Sainte, Dieu t'a choisie", rubrique: "Chants à Marie", sub: "Carnet Sitio", file: "vierge-sainte-dieu-t-a-choisie.pdf" },
+            { cote: "MAR-03", title: "Ave Maria, de Lourdes", rubrique: "Chants à Marie", sub: "Carnet Sitio", file: "ave-maria-de-lourdes.pdf" },
+            { cote: "MAR-04", title: "Ô Mère bien aimée", rubrique: "Chants à Marie", sub: "Carnet Sitio", file: "o-mere-bien-aimee.pdf" },
+            { cote: "MAR-05", title: "Marie douce lumière", rubrique: "Chants à Marie", sub: "Carnet Sitio", file: "marie-douce-lumiere.pdf" },
+            { cote: "MAR-06", title: "Sous ton voile de tendresse", rubrique: "Chants à Marie", sub: "Carnet Sitio", file: "sous-ton-voile-de-tendresse.pdf" },
+            { cote: "MAR-07", title: "Marie, Reine des Saints", rubrique: "Chants à Marie", sub: "Carnet Sitio", file: "marie-reine-des-saints.pdf" },
+            { cote: "MAR-08", title: "Voici que l'ange Gabriel", rubrique: "Chants à Marie", sub: "Chants de Noël", file: "voici-que-l-ange-gabriel.pdf" },
+
+            // --- MÉDITATION / ADORATION ---
+            { cote: "MED-01", title: "Voici mon cœur (Glorious)", rubrique: "Méditation / Adoration", sub: "Méditation", file: "voici-mon-coeur.pdf" },
+            { cote: "MED-02", title: "Ubi caritas", rubrique: "Méditation / Adoration", sub: "Méditation", file: "ubi-caritas.pdf" },
+            { cote: "MED-03", title: "En toi ma confiance", rubrique: "Méditation / Adoration", sub: "Méditation", file: "en-toi-ma-confiance.pdf" },
+            { cote: "MED-04", title: "En esprit et en vérité", rubrique: "Méditation / Adoration", sub: "Méditation", file: "en-esprit-et-en-verite.pdf" },
+            { cote: "MED-05", title: "Glorificamus Te", rubrique: "Méditation / Adoration", sub: "Méditation", file: "glorificamus-te-meditation.pdf" },
+            { cote: "MED-06", title: "Adorez-Le", rubrique: "Méditation / Adoration", sub: "Méditation", file: "adorez-le.pdf" },
+            { cote: "MED-07", title: "Prosternez-vous", rubrique: "Méditation / Adoration", sub: "Méditation", file: "prosternez-vous.pdf" },
+            { cote: "MED-08", title: "Resplendis", rubrique: "Méditation / Adoration", sub: "Méditation", file: "resplendis.pdf" },
+            { cote: "MED-09", title: "Brûler le monde", rubrique: "Méditation / Adoration", sub: "Méditation", file: "bruler-le-monde.pdf" },
+
+            // --- CHANTS DE NOËL ---
+            { cote: "NOE-01", title: "Aujourd'hui s'est levée la lumière", rubrique: "Chants de Noël", sub: "Noël — Louange", file: "aujourd-hui-s-est-levee-la-lumiere.pdf" },
+            { cote: "NOE-02", title: "Venez Divin Messie", rubrique: "Chants de Noël", sub: "Noël — Louange", file: "venez-divin-messie.pdf" },
+            { cote: "NOE-03", title: "Les anges dans nos campagnes", rubrique: "Chants de Noël", sub: "Noël — Louange", file: "les-anges-dans-nos-campagnes.pdf" },
+            { cote: "NOE-04", title: "Peuple Fidèle", rubrique: "Chants de Noël", sub: "Noël — Louange", file: "peuple-fidele.pdf" },
+            { cote: "NOE-05", title: "Il est né le divin enfant", rubrique: "Chants de Noël", sub: "Noël — Louange", file: "il-est-ne-le-divin-enfant.pdf" },
+            { cote: "NOE-06", title: "La marche des rois", rubrique: "Chants de Noël", sub: "Noël — Louange", file: "la-marche-des-rois.pdf" },
+            { cote: "NOE-07", title: "Dans une étable obscure", rubrique: "Chants de Noël", sub: "Noël — Chants calmes", file: "dans-une-etable-obscure.pdf" },
+            { cote: "NOE-08", title: "Entre le bœuf et l'âne gris", rubrique: "Chants de Noël", sub: "Noël — Chants calmes", file: "entre-le-boeuf-et-l-ane-gris.pdf" },
+            { cote: "NOE-09", title: "Douce nuit", rubrique: "Chants de Noël", sub: "Noël — Chants calmes", file: "douce-nuit.pdf" },
+            { cote: "NOE-10", title: "Minuit Chrétien", rubrique: "Chants de Noël", sub: "Noël — Chants calmes", file: "minuit-chretien.pdf" },
+            { cote: "NOE-11", title: "Emmanuel (Glorious)", rubrique: "Chants de Noël", sub: "Noël — Chants calmes", file: "emmanuel-glorious.pdf" }
+        ];
+    </script>
+
+    <!-- CONTENEUR DE NOTIFICATIONS TOAST -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-md w-full px-4 sm:px-0"></div>
+
+    <!-- =====================================================================
+         EN-TÊTE ÉDITORIAL (STYLE CHANTSDEFRANCE.FR)
+         ===================================================================== -->
+    <header class="bg-white border-b border-cream-200 sticky top-0 z-30 shadow-2xs">
+        <!-- Bandeau supérieur bordeaux -->
+        <div class="bg-bordeaux-700 text-cream-50 text-xs py-1.5 px-4">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+                <span class="truncate">Répertoire liturgique & choral — Cliquez sur le nom d'une partition pour télécharger immédiatement son PDF</span>
+                <button onclick="openGithubModal()" class="shrink-0 inline-flex items-center gap-1.5 text-amber-200 hover:text-white font-semibold transition">
+                    <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
+                    <span>Guide & Outil GitHub (Ajouter mes PDF)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barre principale : Logo + Recherche + Bascule Vues -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" onclick="event.preventDefault(); switchMainMode('direct-list')" class="flex items-center gap-3.5 shrink-0 group">
+                <div class="w-11 h-11 rounded-lg bg-bordeaux-700 text-white flex items-center justify-center border-b-2 border-ochre-500 shadow-2xs group-hover:bg-bordeaux-800 transition">
+                    <i data-lucide="music" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <div class="font-serif text-xl sm:text-2xl font-bold text-ink-900 tracking-tight leading-none">
+                        Répertoire de Chants <span class="text-bordeaux-700">&</span> Partitions
+                    </div>
+                    <p class="text-[11px] uppercase tracking-widest text-ink-600 mt-1 font-semibold">Carnet Sitio • Louange • Liturgie</p>
+                </div>
+            </a>
+
+            <!-- Recherche globale instantanée -->
+            <div class="relative w-full lg:max-w-md">
+                <div class="flex items-center w-full rounded-full border border-cream-200 bg-cream-50 focus-within:bg-white focus-within:border-bordeaux-700 focus-within:ring-2 focus-within:ring-bordeaux-700/15 transition overflow-hidden">
+                    <i data-lucide="search" class="w-4 h-4 text-ink-600 ml-4 shrink-0"></i>
+                    <input type="text" id="global-search-input" autocomplete="off"
+                        placeholder="Rechercher un titre, une cote (LOU-01), une rubrique..."
+                        class="w-full px-3 py-2.5 bg-transparent text-sm text-ink-900 placeholder-ink-600/60 focus:outline-none">
+                    <button id="clear-search-btn" onclick="clearGlobalSearch()" class="hidden px-3 text-ink-600 hover:text-bordeaux-700" title="Effacer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bascule entre Liste directe PDF & Répertoire Éditorial -->
+            <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-center">
+                <button id="btn-mode-direct" onclick="switchMainMode('direct-list')"
+                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                    <i data-lucide="file-down" class="w-4 h-4"></i>
+                    <span>Liste des Partitions PDF</span>
+                </button>
+                <button id="btn-mode-editorial" onclick="switchMainMode('editorial')"
+                    class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    <span>Vue Répertoire</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Ruban horizontal des Rubriques -->
+        <nav aria-label="Rubriques du répertoire" class="border-t border-cream-200 bg-cream-100/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2">
+                <span class="hidden md:inline-flex items-center gap-1.5 py-2.5 pr-3 border-r border-cream-200 text-xs font-bold uppercase tracking-wider text-bordeaux-700 shrink-0">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                    Rubriques
+                </span>
+                <ul id="rubriques-nav-pills" class="flex items-center gap-1 overflow-x-auto no-scrollbar py-2 text-xs sm:text-sm font-medium">
+                    <!-- Généré par JS -->
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         CONTENU PRINCIPAL
+         ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Fil d'Ariane + Bannière Éditoriale -->
+        <div class="space-y-4">
+            <nav aria-label="Fil d'Ariane" class="flex items-center flex-wrap gap-1.5 text-xs text-ink-600">
+                <button onclick="selectRubrique('Toutes')" class="hover:text-bordeaux-700 transition">Accueil</button>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-50"></i>
+                <button onclick="selectRubrique('Toutes')" class="hover:text-bordeaux-700 transition">Répertoire</button>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-50"></i>
+                <span id="crumb-rubrique" class="font-semibold text-bordeaux-700">Toutes les rubriques</span>
+            </nav>
+
+            <section class="bg-white border border-cream-200 rounded-xl p-6 sm:p-7 relative overflow-hidden shadow-2xs">
+                <div class="absolute top-0 bottom-0 left-0 w-1.5 bg-gradient-to-b from-bordeaux-700 via-bordeaux-700 to-ochre-500"></div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1.5 max-w-3xl">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-bordeaux-700">Catalogue des partitions</span>
+                            <span id="hero-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-bordeaux-50 text-bordeaux-700 border border-bordeaux-200">
+                                94 partitions PDF
+                            </span>
+                        </div>
+                        <h1 id="hero-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink-900">
+                            Toutes les rubriques
+                        </h1>
+                        <p id="hero-desc" class="text-sm text-ink-600 leading-relaxed">
+                            Cliquez directement sur le nom d'une partition ci-dessous pour télécharger immédiatement le fichier PDF correspondant.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button onclick="openGithubModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-bordeaux-700 hover:bg-bordeaux-800 text-white text-xs font-semibold shadow-2xs transition">
+                            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                            <span>Associer / Ajouter mes PDF</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Barre d'Index Alphabétique A-Z + Filtre Sous-groupe -->
+        <section class="bg-white border border-cream-200 rounded-xl p-4 shadow-2xs space-y-3">
+            <div class="flex flex-wrap items-center gap-1 pb-3 border-b border-cream-100">
+                <span class="text-xs font-semibold text-ink-600 mr-2">Index A–Z :</span>
+                <button onclick="selectLetter('')" data-letter="" class="alpha-btn px-2.5 py-1 rounded text-xs font-semibold transition">Tous</button>
+                <div id="alpha-letters-container" class="flex flex-wrap items-center gap-0.5"></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="filter-sub-select" onchange="renderCurrentView()" class="px-3 py-1.5 rounded-lg bg-cream-50 border border-cream-200 text-xs font-medium text-ink-900 focus:outline-none focus:border-bordeaux-700">
+                        <option value="">Tous les carnets / sous-groupes</option>
+                        <option value="Carnet Sitio">Carnet Sitio</option>
+                        <option value="Pop Louange">Pop Louange / Glorious</option>
+                        <option value="Méditation">Méditation</option>
+                        <option value="Noël — Louange">Noël — Louange</option>
+                        <option value="Noël — Chants calmes">Noël — Chants calmes</option>
+                        <option value="Chants de Noël">Chants de Noël</option>
+                    </select>
+
+                    <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-bordeaux-700 hover:underline px-2">
+                        Réinitialiser les filtres
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs text-ink-600">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-bordeaux-700"></span>
+                        Clic sur le titre = Téléchargement direct du PDF
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VUE A : LISTE DIRECTE DES PARTITIONS PDF (CLIC = TÉLÉCHARGEMENT)
+             ================================================================= -->
+        <section id="view-direct-list" class="space-y-6">
+            <!-- Généré dynamiquement : sections par rubrique avec liens cliquables directs -->
+        </section>
+
+        <!-- =================================================================
+             VUE B : RÉPERTOIRE ÉDITORIAL (CARTES STYLE CHANTSDEFRANCE.FR)
+             ================================================================= -->
+        <section id="view-editorial-cards" class="hidden space-y-3">
+            <!-- Généré dynamiquement -->
+        </section>
+
+        <!-- État vide si aucun résultat -->
+        <div id="empty-results-box" class="hidden bg-white border border-cream-200 rounded-xl p-12 text-center">
+            <div class="w-12 h-12 rounded-full bg-cream-100 text-ink-600 flex items-center justify-center mx-auto mb-3">
+                <i data-lucide="file-search" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-ink-900">Aucune partition trouvée</h3>
+            <p class="text-sm text-ink-600 mt-1 mb-4">Aucun chant ne correspond à votre recherche ou filtre actuel.</p>
+            <button onclick="resetAllFilters()" class="px-4 py-2 rounded-lg bg-bordeaux-700 text-white text-xs font-semibold hover:bg-bordeaux-800 transition">
+                Afficher toutes les partitions
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         PIED DE PAGE ÉDITORIAL
+         ===================================================================== -->
+    <footer class="bg-white border-t border-cream-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-600">
+            <div>
+                <span class="font-serif font-bold text-ink-900 text-sm">Répertoire de Chants & Partitions</span> — Usage privé et paroissial / choral.
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="switchMainMode('direct-list')" class="hover:text-bordeaux-700 font-medium">Liste directe PDF</button>
+                <span>•</span>
+                <button onclick="openGithubModal()" class="hover:text-bordeaux-700 font-medium">Guide GitHub Pages</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODALE : APERÇU PDF (VISIONNEUSE)
+         ===================================================================== -->
+    <div id="pdf-preview-modal" class="hidden fixed inset-0 z-50 bg-ink-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-xl max-w-4xl w-full h-[90vh] flex flex-col shadow-2xl border border-cream-200 overflow-hidden">
+            <div class="px-5 py-3.5 bg-cream-100 border-b border-cream-200 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span id="preview-cote" class="px-2 py-0.5 rounded bg-white border border-cream-200 font-mono text-xs font-bold text-bordeaux-700">LOU-01</span>
+                        <h3 id="preview-title" class="font-serif font-bold text-base sm:text-lg text-ink-900 truncate">Titre de la partition</h3>
+                    </div>
+                    <p id="preview-filepath" class="text-xs font-mono text-ink-600 truncate mt-0.5">partitions/fichier.pdf</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="preview-download-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-bordeaux-700 hover:bg-bordeaux-800 text-white text-xs font-semibold transition">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Télécharger PDF</span>
+                    </button>
+                    <button onclick="closePdfPreviewModal()" class="p-2 rounded-lg hover:bg-cream-200 text-ink-900" title="Fermer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="preview-iframe-container" class="flex-1 bg-gray-200">
+                <!-- Iframe PDF -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODALE : GUIDE & OUTIL GITHUB (AJOUTER / ASSOCIER LES PDF)
+         ===================================================================== -->
+    <div id="github-modal" class="hidden fixed inset-0 z-50 bg-ink-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-cream-200 overflow-hidden">
+            <div class="px-6 py-4 bg-cream-100 border-b border-cream-200 flex items-center justify-between">
+                <div>
+                    <h2 class="font-serif text-xl font-bold text-ink-900 flex items-center gap-2">
+                        <i data-lucide="folder-git-2" class="w-5 h-5 text-bordeaux-700"></i>
+                        <span>Guide & Outil GitHub Pages — Vos 94 Partitions PDF</span>
+                    </h2>
+                    <p class="text-xs text-ink-600 mt-0.5">Comment déposer vos PDF sur GitHub pour qu'ils se téléchargent sur votre téléphone et tous les appareils.</p>
+                </div>
+                <button onclick="closeGithubModal()" class="p-1.5 rounded-lg hover:bg-cream-200 text-ink-900">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-ink-600">
+                <!-- Étape 1 : Arborescence GitHub -->
+                <div class="bg-cream-50 border border-cream-200 rounded-xl p-4 space-y-2.5">
+                    <h3 class="font-bold text-ink-900 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-bordeaux-700 text-white text-xs flex items-center justify-center">1</span>
+                        Structure exacte de votre dépôt GitHub
+                    </h3>
+                    <p>Dans votre dépôt GitHub, placez simplement ce fichier <code class="bg-white px-1.5 py-0.5 rounded border border-cream-200 font-mono text-ink-900">index.html</code> à la racine, et créez un dossier <code class="bg-white px-1.5 py-0.5 rounded border border-cream-200 font-mono text-ink-900">partitions/</code> contenant vos fichiers PDF :</p>
+                    <pre class="bg-ink-900 text-cream-50 p-3.5 rounded-lg font-mono text-xs overflow-x-auto">votre-depot-github/
+├── index.html
+└── partitions/
+    ├── a-toi-louange-et-gloire.pdf
+    ├── a-toi-notre-louange.pdf
+    ├── viens-esprit-tres-saint.pdf
+    └── ...</pre>
+                </div>
+
+                <!-- Étape 2 : Association par lot en local -->
+                <div class="bg-bordeaux-50/60 border border-bordeaux-200 rounded-xl p-4 space-y-3">
+                    <h3 class="font-bold text-ink-900 flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-full bg-bordeaux-700 text-white text-xs flex items-center justify-center">2</span>
+                        Test rapide ou association automatique de vos PDF (Glisser-Déposer par lot)
+                    </h3>
+                    <p>Sélectionnez plusieurs fichiers PDF d'un coup sur votre ordinateur : l'outil les associe automatiquement aux chants correspondants grâce à leur nom de fichier !</p>
+                    <label class="flex flex-col items-center justify-center w-full py-5 px-4 border-2 border-dashed border-bordeaux-700/40 rounded-xl bg-white hover:bg-cream-50 cursor-pointer transition text-center">
+                        <i data-lucide="files" class="w-6 h-6 text-bordeaux-700 mb-1"></i>
+                        <span class="font-semibold text-ink-900">Cliquez ici pour sélectionner plusieurs fichiers .PDF à la fois</span>
+                        <span class="text-xs text-ink-600 mt-0.5">Reconnaissance automatique des titres (ex: "A toi louange et gloire.pdf")</span>
+                        <input type="file" accept="application/pdf,.pdf" multiple onchange="handleBatchPdfImport(event)" class="hidden">
+                    </label>
+                </div>
+
+                <!-- Étape 3 : Table de correspondance des 94 noms de fichiers attendus -->
+                <div class="space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="font-bold text-ink-900 flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-full bg-bordeaux-700 text-white text-xs flex items-center justify-center">3</span>
+                            Noms de fichiers PDF attendus dans <code class="font-mono text-bordeaux-700">partitions/</code>
+                        </h3>
+                        <input type="text" id="modal-file-filter" oninput="renderExpectedFilesTable()" placeholder="Filtrer la liste..."
+                            class="px-3 py-1.5 rounded-lg bg-cream-50 border border-cream-200 text-xs text-ink-900 focus:outline-none focus:border-bordeaux-700">
+                    </div>
+
+                    <div class="border border-cream-200 rounded-xl overflow-hidden max-h-72 overflow-y-auto">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead class="bg-cream-100 text-ink-900 font-semibold sticky top-0">
+                                <tr>
+                                    <th class="py-2 px-3 border-b border-cream-200">Chant</th>
+                                    <th class="py-2 px-3 border-b border-cream-200">Nom de fichier attendu</th>
+                                    <th class="py-2 px-3 border-b border-cream-200 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expected-files-tbody" class="divide-y divide-cream-100">
+                                <!-- Généré par JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-cream-50 border-t border-cream-200 flex justify-end">
+                <button onclick="closeGithubModal()" class="px-5 py-2 rounded-lg bg-ink-900 text-white text-xs font-semibold hover:bg-bordeaux-700 transition">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT : TÉLÉCHARGEMENT DIRECT PDF, RECHERCHE & INDEXEDDB
+         ===================================================================== -->
+    <script>
+        let songs = [];
+        let mainMode = "direct-list"; // 'direct-list' (clic = télécharge PDF) ou 'editorial'
+        let activeRubrique = "Toutes";
+        let activeLetter = "";
+        let currentPreviewBlobUrl = null;
+        let localAssociatedIds = new Set();
+
+        // --- INDEXEDDB POUR STOCKER LES PDF ASSOCIÉS LOCALEMENT ---
+        const DB_NAME = "RepertoirePartitionsGitHubDB";
+        let dbInstance = null;
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                if (dbInstance) return resolve(dbInstance);
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains("pdfs")) {
+                        db.createObjectStore("pdfs", { keyPath: "id" });
+                    }
+                };
+                req.onsuccess = (e) => {
+                    dbInstance = e.target.result;
+                    resolve(dbInstance);
+                };
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveLocalPdf(id, blob, filename) {
+            const db = await openDB();
+            return new Promise((resolve) => {
+                const tx = db.transaction("pdfs", "readwrite");
+                tx.objectStore("pdfs").put({ id, blob, filename });
+                tx.oncomplete = () => {
+                    localAssociatedIds.add(id);
+                    resolve();
+                };
+            });
+        }
+
+        async function getLocalPdf(id) {
+            const db = await openDB();
+            return new Promise((resolve) => {
+                const tx = db.transaction("pdfs", "readonly");
+                const req = tx.objectStore("pdfs").get(id);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => resolve(null);
+            });
+        }
+
+        async function loadAllLocalPdfKeys() {
+            const db = await openDB();
+            return new Promise((resolve) => {
+                const tx = db.transaction("pdfs", "readonly");
+                const req = tx.objectStore("pdfs").getAllKeys();
+                req.onsuccess = () => {
+                    localAssociatedIds = new Set(req.result || []);
+                    resolve();
+                };
+                req.onerror = () => resolve();
+            });
+        }
+
+        // --- INITIALISATION ---
+        document.addEventListener("DOMContentLoaded", async () => {
+            songs = RAW_SONGS_DATA.map((item, idx) => ({
+                id: item.file.replace(/\.pdf$/i, "") + "-" + idx,
+                cote: item.cote,
+                title: item.title,
+                rubrique: item.rubrique,
+                sub: item.sub,
+                fileName: item.file,
+                pdfUrl: `partitions/${item.file}`
+            }));
+
+            await loadAllLocalPdfKeys();
+            renderRubriquesPills();
+            renderAlphaIndex();
+            updateModeButtonsUI();
+            renderCurrentView();
+            setupSearchInput();
+            lucide.createIcons();
+        });
+
+        // --- BASCULE ENTRE LES VUES ---
+        function switchMainMode(mode) {
+            mainMode = mode;
+            updateModeButtonsUI();
+            renderCurrentView();
+        }
+
+        function updateModeButtonsUI() {
+            const btnDirect = document.getElementById("btn-mode-direct");
+            const btnEditorial = document.getElementById("btn-mode-editorial");
+
+            const activeCls = "bg-bordeaux-700 text-white shadow-2xs";
+            const inactiveCls = "bg-cream-100 text-ink-900 hover:bg-cream-200";
+
+            btnDirect.className = `flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${mainMode === "direct-list" ? activeCls : inactiveCls}`;
+            btnEditorial.className = `flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${mainMode === "editorial" ? activeCls : inactiveCls}`;
+        }
+
+        // --- NAVIGATION PAR RUBRIQUES ---
+        function renderRubriquesPills() {
+            const ul = document.getElementById("rubriques-nav-pills");
+            ul.innerHTML = RUBRIQUES_META.map(rub => {
+                const isActive = rub.id === activeRubrique;
+                const count = rub.id === "Toutes"
+                    ? songs.length
+                    : songs.filter(s => s.rubrique === rub.id).length;
+
+                return `
+                    <li>
+                        <button onclick="selectRubrique('${escapeHtml(rub.id)}')"
+                            class="px-3 py-1.5 rounded-lg whitespace-nowrap transition flex items-center gap-1.5 ${
+                                isActive
+                                    ? "bg-bordeaux-700 text-white font-semibold shadow-2xs"
+                                    : "text-ink-900 hover:bg-white hover:text-bordeaux-700"
+                            }">
+                            <span>${escapeHtml(rub.label)}</span>
+                            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? "bg-white/20 text-white" : "bg-cream-200 text-ink-600"}">${count}</span>
+                        </button>
+                    </li>
+                `;
+            }).join("");
+        }
+
+        function selectRubrique(rubId) {
+            activeRubrique = rubId;
+            const meta = RUBRIQUES_META.find(r => r.id === rubId) || RUBRIQUES_META[0];
+            document.getElementById("crumb-rubrique").textContent = meta.label;
+            document.getElementById("hero-title").textContent = meta.label;
+            document.getElementById("hero-desc").textContent = meta.desc;
+
+            renderRubriquesPills();
+            renderAlphaIndex();
+            renderCurrentView();
+        }
+
+        // --- INDEX ALPHABÉTIQUE A-Z ---
+        function renderAlphaIndex() {
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+            const pool = activeRubrique === "Toutes"
+                ? songs
+                : songs.filter(s => s.rubrique === activeRubrique);
+
+            const available = new Set(pool.map(s => getFirstNormalizedLetter(s.title)));
+
+            const allBtn = document.querySelector('.alpha-btn[data-letter=""]');
+            if (allBtn) {
+                allBtn.className = `alpha-btn px-2.5 py-1 rounded text-xs font-semibold transition ${
+                    activeLetter === "" ? "bg-bordeaux-700 text-white" : "bg-cream-100 text-ink-900 hover:bg-bordeaux-50"
+                }`;
+            }
+
+            const container = document.getElementById("alpha-letters-container");
+            container.innerHTML = letters.map(l => {
+                const hasItems = available.has(l);
+                const isSel = activeLetter === l;
+                if (!hasItems && !isSel) {
+                    return `<span class="w-6 h-6 rounded text-xs text-ink-600/30 flex items-center justify-center select-none">${l}</span>`;
+                }
+                return `
+                    <button onclick="selectLetter('${l}')" data-letter="${l}"
+                        class="w-6 h-6 rounded text-xs font-semibold transition flex items-center justify-center ${
+                            isSel ? "bg-bordeaux-700 text-white" : "text-ink-900 hover:bg-bordeaux-50 hover:text-bordeaux-700"
+                        }">
+                        ${l}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectLetter(l) {
+            activeLetter = (activeLetter === l && l !== "") ? "" : l;
+            renderAlphaIndex();
+            renderCurrentView();
+        }
+
+        // --- RECHERCHE & FILTRES ---
+        function setupSearchInput() {
+            const input = document.getElementById("global-search-input");
+            const clearBtn = document.getElementById("clear-search-btn");
+            input.addEventListener("input", () => {
+                clearBtn.classList.toggle("hidden", !input.value.trim());
+                renderCurrentView();
+            });
+        }
+
+        function clearGlobalSearch() {
+            document.getElementById("global-search-input").value = "";
+            document.getElementById("clear-search-btn").classList.add("hidden");
+            renderCurrentView();
+        }
+
+        function resetAllFilters() {
+            activeLetter = "";
+            document.getElementById("global-search-input").value = "";
+            document.getElementById("clear-search-btn").classList.add("hidden");
+            document.getElementById("filter-sub-select").value = "";
+            renderAlphaIndex();
+            renderCurrentView();
+        }
+
+        function getFilteredSongs() {
+            const q = document.getElementById("global-search-input").value.toLowerCase().trim();
+            const subFilter = document.getElementById("filter-sub-select").value;
+
+            const hasFilter = q !== "" || activeLetter !== "" || subFilter !== "";
+            document.getElementById("reset-filters-btn").classList.toggle("hidden", !hasFilter);
+
+            return songs.filter(s => {
+                if (activeRubrique !== "Toutes" && s.rubrique !== activeRubrique) return false;
+                if (activeLetter && getFirstNormalizedLetter(s.title) !== activeLetter) return false;
+                if (subFilter && s.sub !== subFilter) return false;
+                if (q) {
+                    const match =
+                        s.title.toLowerCase().includes(q) ||
+                        s.cote.toLowerCase().includes(q) ||
+                        s.rubrique.toLowerCase().includes(q) ||
+                        s.sub.toLowerCase().includes(q) ||
+                        s.fileName.toLowerCase().includes(q);
+                    if (!match) return false;
+                }
+                return true;
+            });
+        }
+
+        // --- RENDU PRINCIPAL ---
+        function renderCurrentView() {
+            const filtered = getFilteredSongs();
+            document.getElementById("hero-count-badge").textContent = `${filtered.length} partition${filtered.length > 1 ? "s" : ""} PDF`;
+
+            const viewDirect = document.getElementById("view-direct-list");
+            const viewEditorial = document.getElementById("view-editorial-cards");
+            const emptyBox = document.getElementById("empty-results-box");
+
+            if (filtered.length === 0) {
+                viewDirect.classList.add("hidden");
+                viewEditorial.classList.add("hidden");
+                emptyBox.classList.remove("hidden");
+                return;
+            }
+
+            emptyBox.classList.add("hidden");
+
+            if (mainMode === "direct-list") {
+                viewEditorial.classList.add("hidden");
+                viewDirect.classList.remove("hidden");
+                renderDirectDownloadList(filtered);
+            } else {
+                viewDirect.classList.add("hidden");
+                viewEditorial.classList.remove("hidden");
+                renderEditorialCards(filtered);
+            }
+
+            lucide.createIcons();
+        }
+
+        // --- VUE A : LISTE DIRECTE DES PARTITIONS (CLIC SUR LE NOM = TÉLÉCHARGEMENT PDF) ---
+        function renderDirectDownloadList(filtered) {
+            const container = document.getElementById("view-direct-list");
+
+            // Regrouper par rubrique pour une lecture claire et structurée
+            const rubriqueOrder = ["Louange", "Esprit Saint", "Adoration", "Chants à Marie", "Méditation / Adoration", "Chants de Noël"];
+            const grouped = new Map();
+            rubriqueOrder.forEach(r => grouped.set(r, []));
+            filtered.forEach(s => {
+                if (!grouped.has(s.rubrique)) grouped.set(s.rubrique, []);
+                grouped.get(s.rubrique).push(s);
+            });
+
+            let html = "";
+            grouped.forEach((items, rubName) => {
+                if (items.length === 0) return;
+                html += `
+                <div class="bg-white border border-cream-200 rounded-xl overflow-hidden shadow-2xs">
+                    <div class="px-5 py-3.5 bg-cream-100/80 border-b border-cream-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-5 rounded-full bg-bordeaux-700"></span>
+                            <h2 class="font-serif text-lg sm:text-xl font-bold text-ink-900">${escapeHtml(rubName)}</h2>
+                        </div>
+                        <span class="text-xs font-semibold text-ink-600 bg-white px-2.5 py-0.5 rounded-full border border-cream-200">
+                            ${items.length} partition${items.length > 1 ? "s" : ""}
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-cream-100">
+                        ${items.map(song => {
+                            const hasLocal = localAssociatedIds.has(song.id);
+                            return `
+                            <div class="flex items-center justify-between gap-3 px-5 py-3 border-b border-cream-100 hover:bg-bordeaux-50/50 transition group">
+                                <!-- CLIC DIRECT SUR LE NOM DE LA PARTITION = TÉLÉCHARGEMENT DU PDF -->
+                                <button onclick="downloadSongPdf('${song.id}')"
+                                    class="flex items-center gap-3 text-left min-w-0 flex-1 group/link"
+                                    title="Cliquer pour télécharger ${escapeHtml(song.fileName)}">
+                                    <span class="w-8 h-8 rounded-lg bg-bordeaux-50 group-hover/link:bg-bordeaux-700 text-bordeaux-700 group-hover/link:text-white flex items-center justify-center shrink-0 transition">
+                                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                                    </span>
+                                    <div class="min-w-0">
+                                        <div class="font-serif font-semibold text-sm sm:text-[15px] text-ink-900 group-hover/link:text-bordeaux-700 group-hover/link:underline truncate transition">
+                                            ${escapeHtml(song.title)}
+                                        </div>
+                                        <div class="flex items-center gap-2 text-[11px] text-ink-600 mt-0.5">
+                                            <span class="font-mono font-bold text-bordeaux-700">${escapeHtml(song.cote)}</span>
+                                            <span>•</span>
+                                            <span>${escapeHtml(song.sub)}</span>
+                                            ${hasLocal ? `<span class="text-emerald-700 font-semibold">• PDF prêt</span>` : ""}
+                                        </div>
+                                    </div>
+                                </button>
+
+                                <!-- Bouton secondaire discret : Aperçu PDF -->
+                                <button onclick="previewSongPdf('${song.id}')"
+                                    class="p-2 rounded-lg text-ink-600 hover:text-bordeaux-700 hover:bg-white border border-transparent hover:border-cream-200 shrink-0 transition"
+                                    title="Aperçu de la partition PDF">
+                                    <i data-lucide="eye" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // --- VUE B : CARTES ÉDITORIALES STYLE CHANTSDEFRANCE.FR ---
+        function renderEditorialCards(filtered) {
+            const container = document.getElementById("view-editorial-cards");
+            container.innerHTML = filtered.map(song => `
+                <article class="group bg-white border border-cream-200 hover:border-bordeaux-700/40 rounded-xl p-4 sm:px-6 sm:py-4 shadow-2xs hover:shadow-md transition relative overflow-hidden">
+                    <div class="absolute top-0 bottom-0 left-0 w-1 bg-transparent group-hover:bg-bordeaux-700 transition"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex items-center flex-wrap gap-2">
+                                <span class="px-2 py-0.5 rounded bg-cream-100 border border-cream-200 font-mono text-xs font-bold text-bordeaux-700">
+                                    ${escapeHtml(song.cote)}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-bordeaux-50 text-bordeaux-700 text-[11px] font-semibold">
+                                    ${escapeHtml(song.rubrique)}
+                                </span>
+                                <span class="text-xs text-ink-600">${escapeHtml(song.sub)}</span>
+                            </div>
+
+                            <h2 onclick="downloadSongPdf('${song.id}')"
+                                class="font-serif text-lg sm:text-xl font-bold text-ink-900 group-hover:text-bordeaux-700 hover:underline cursor-pointer transition">
+                                ${escapeHtml(song.title)}
+                            </h2>
+                            <p class="text-xs font-mono text-ink-600 truncate">${escapeHtml(song.pdfUrl)}</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-cream-100">
+                            <button onclick="previewSongPdf('${song.id}')"
+                                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cream-100 hover:bg-cream-200 text-ink-900 text-xs font-semibold transition">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                <span>Aperçu</span>
+                            </button>
+
+                            <button onclick="downloadSongPdf('${song.id}')"
+                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-bordeaux-700 hover:bg-bordeaux-800 text-white text-xs font-semibold shadow-2xs transition">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                                <span>Télécharger PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // --- TÉLÉCHARGEMENT DIRECT DU PDF (INDEXEDDB -> GITHUB -> FICHE PDF DE SECOURS) ---
+        async function resolvePdfBlob(song) {
+            // 1. Vérifier si un PDF a été associé dans le navigateur (IndexedDB)
+            const localRecord = await getLocalPdf(song.id);
+            if (localRecord && localRecord.blob) {
+                return { blob: localRecord.blob, source: "local" };
+            }
+
+            // 2. Tenter de récupérer le vrai fichier PDF hébergé sur GitHub (`partitions/<nom>.pdf`)
+            if (window.location.protocol !== "file:") {
+                try {
+                    const resp = await fetch(song.pdfUrl);
+                    const contentType = resp.headers.get("content-type") || "";
+                    if (resp.ok && contentType.includes("pdf")) {
+                        const blob = await resp.blob();
+                        return { blob, source: "github" };
+                    }
+                } catch (e) {}
+            }
+
+            // 3. Secours : Générer un vrai fichier PDF A4 propre si le fichier n'est pas encore dans partitions/ sur GitHub
+            const fallbackBlob = generateFallbackPdfBlob(song);
+            return { blob: fallbackBlob, source: "fallback" };
+        }
+
+        async function downloadSongPdf(songId) {
+            const song = songs.find(s => s.id === songId);
+            if (!song) return;
+
+            const { blob, source } = await resolvePdfBlob(song);
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = song.fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+            if (source === "fallback") {
+                showToast(`Fiche PDF générée (${song.fileName}). Déposez votre partition dans "${song.pdfUrl}" sur GitHub pour remplacer ce modèle.`, "info");
+            } else {
+                showToast(`Téléchargement de "${song.fileName}" lancé !`, "success");
+            }
+        }
+
+        async function previewSongPdf(songId) {
+            const song = songs.find(s => s.id === songId);
+            if (!song) return;
+
+            if (currentPreviewBlobUrl) {
+                URL.revokeObjectURL(currentPreviewBlobUrl);
+                currentPreviewBlobUrl = null;
+            }
+
+            const { blob } = await resolvePdfBlob(song);
+            currentPreviewBlobUrl = URL.createObjectURL(blob);
+
+            document.getElementById("preview-cote").textContent = song.cote;
+            document.getElementById("preview-title").textContent = song.title;
+            document.getElementById("preview-filepath").textContent = song.pdfUrl;
+            document.getElementById("preview-download-btn").onclick = () => downloadSongPdf(song.id);
+
+            document.getElementById("preview-iframe-container").innerHTML = `
+                <iframe src="${currentPreviewBlobUrl}#toolbar=1&view=FitH"
+                    class="w-full h-full border-0 bg-white"
+                    title="Aperçu PDF - ${escapeHtml(song.title)}"></iframe>
+            `;
+
+            document.getElementById("pdf-preview-modal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closePdfPreviewModal() {
+            document.getElementById("pdf-preview-modal").classList.add("hidden");
+            document.getElementById("preview-iframe-container").innerHTML = "";
+            if (currentPreviewBlobUrl) {
+                URL.revokeObjectURL(currentPreviewBlobUrl);
+                currentPreviewBlobUrl = null;
+            }
+        }
+
+        // --- GÉNÉRATEUR PDF 1.4 NATIF DE SECOURS (FICHIER .PDF VALIDE) ---
+        function generateFallbackPdfBlob(song) {
+            const clean = (str) => (str || "")
+                .replace(/œ/g, "oe").replace(/Œ/g, "OE")
+                .replace(/’/g, "'")
+                .replace(/[^\x20-\xFF]/g, " ")
+                .replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+
+            const ops = [
+                "0.48 0.11 0.14 rg",
+                "50 775 495 4 re f",
+                "0 0 0 rg",
+                `BT /F2 11 Tf 50 752 Td (${clean(song.cote + "  |  " + song.rubrique + "  (" + song.sub + ")")}) Tj ET`,
+                `BT /F2 20 Tf 50 722 Td (${clean(song.title)}) Tj ET`,
+                "0.4 0.4 0.4 RG 0.8 w",
+                "50 690 m 545 690 l S",
+                "50 684 m 545 684 l S",
+                "50 678 m 545 678 l S",
+                "50 672 m 545 672 l S",
+                "50 666 m 545 666 l S",
+                "0.35 0.35 0.35 rg",
+                `BT /F1 10 Tf 50 638 Td (${clean("Fiche de repertoire - Fichier attendu sur GitHub : " + song.pdfUrl)}) Tj ET`,
+                `BT /F1 9 Tf 50 45 Td (${clean("Repertoire de Chants & Partitions — Auto-heberge sur GitHub Pages")}) Tj ET`
+            ].join("\n");
+
+            const objects = [
+                "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj",
+                "2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj",
+                "3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >> endobj",
+                `4 0 obj << /Length ${ops.length} >> stream\n${ops}\nendstream endobj`,
+                "5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >> endobj",
+                "6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> endobj"
+            ];
+
+            let pdf = "%PDF-1.4\n";
+            const offsets = [0];
+            objects.forEach(o => {
+                offsets.push(pdf.length);
+                pdf += o + "\n";
+            });
+            const xrefPos = pdf.length;
+            pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+            for (let i = 1; i <= objects.length; i++) {
+                pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+            }
+            pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+            const bytes = new Uint8Array(pdf.length);
+            for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i) & 0xff;
+            return new Blob([bytes], { type: "application/pdf" });
+        }
+
+        // --- OUTIL GITHUB : IMPORTATION PAR LOT & TABLE DE CORRESPONDANCE ---
+        function openGithubModal() {
+            renderExpectedFilesTable();
+            document.getElementById("github-modal").classList.remove("hidden");
+            lucide.createIcons();
+        }
+
+        function closeGithubModal() {
+            document.getElementById("github-modal").classList.add("hidden");
+        }
+
+        function renderExpectedFilesTable() {
+            const filter = (document.getElementById("modal-file-filter")?.value || "").toLowerCase().trim();
+            const tbody = document.getElementById("expected-files-tbody");
+
+            const list = songs.filter(s =>
+                !filter ||
+                s.title.toLowerCase().includes(filter) ||
+                s.fileName.toLowerCase().includes(filter) ||
+                s.cote.toLowerCase().includes(filter)
+            );
+
+            tbody.innerHTML = list.map(s => {
+                const isLinked = localAssociatedIds.has(s.id);
+                return `
+                <tr class="hover:bg-cream-50">
+                    <td class="py-2 px-3">
+                        <div class="font-semibold text-ink-900">${escapeHtml(s.title)}</div>
+                        <div class="text-[11px] text-ink-600">${escapeHtml(s.cote)} • ${escapeHtml(s.rubrique)}</div>
+                    </td>
+                    <td class="py-2 px-3 font-mono text-[11px] text-bordeaux-700">
+                        ${escapeHtml(s.fileName)}
+                        ${isLinked ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-sans font-semibold">Associé</span>` : ""}
+                    </td>
+                    <td class="py-2 px-3 text-right whitespace-nowrap">
+                        <button onclick="copyFilename('${escapeHtml(s.fileName)}')"
+                            class="px-2.5 py-1 rounded bg-cream-100 hover:bg-cream-200 text-ink-900 font-semibold transition">
+                            Copier le nom
+                        </button>
+                    </td>
+                </tr>
+                `;
+            }).join("");
+        }
+
+        async function handleBatchPdfImport(e) {
+            const files = Array.from(e.target.files || []);
+            if (files.length === 0) return;
+
+            let matchedCount = 0;
+
+            for (const file of files) {
+                const normFile = slugify(file.name.replace(/\.pdf$/i, ""));
+                // Chercher le chant dont le slug du titre ou du fichier correspond le mieux
+                let bestMatch = songs.find(s => slugify(s.fileName.replace(/\.pdf$/i, "")) === normFile);
+                if (!bestMatch) {
+                    bestMatch = songs.find(s => {
+                        const songSlug = slugify(s.title);
+                        return songSlug.length > 4 && (normFile.includes(songSlug) || songSlug.includes(normFile));
+                    });
+                }
+
+                if (bestMatch) {
+                    await saveLocalPdf(bestMatch.id, file, bestMatch.fileName);
+                    matchedCount++;
+                }
+            }
+
+            renderExpectedFilesTable();
+            renderCurrentView();
+            showToast(`${matchedCount} fichier(s) PDF associé(s) automatiquement sur ${files.length} !`, matchedCount > 0 ? "success" : "info");
+        }
+
+        // --- UTILITAIRES ---
+        function slugify(str) {
+            return (str || "").toLowerCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/(^-|-$)/g, "");
+        }
+
+        function getFirstNormalizedLetter(str) {
+            return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase();
+        }
+
+        function copyFilename(filename) {
+            const ta = document.createElement("textarea");
+            ta.value = filename;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+            showToast(`Nom copié : ${filename}`, "success");
+        }
+
+        function showToast(msg, type = "info") {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            const bg = type === "success" ? "bg-emerald-700 text-white" : "bg-ink-900 text-white";
+            el.className = `${bg} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium pointer-events-auto transition-all duration-300`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.classList.add("opacity-0", "-translate-y-2");
+                setTimeout(() => el.remove(), 300);
+            }, 4000);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
